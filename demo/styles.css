@@ -126,3 +126,7 @@ html[data-theme="light"] {
 .strength-input {
   touch-action: pan-y;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+}
