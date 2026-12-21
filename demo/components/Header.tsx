@@ -1,14 +1,12 @@
 import React from 'react';
 import type { Theme } from '../hooks/useTheme';
-import { ChevronLeftIcon, GitHubIcon, XIcon } from './icons';
+import { ChevronLeftIcon } from './icons';
 
-const textBtnClass = 'group flex items-center gap-1.5 h-9 pl-2.5 pr-3 rounded-full bg-(--icon-btn-bg) no-underline text-(--icon-btn-fill) text-[13px] leading-[14px] transition-[background-color] duration-200 [-webkit-tap-highlight-color:transparent] hover:bg-(--icon-btn-hover) focus-visible:outline-2 focus-visible:outline-(--icon-btn-outline) focus-visible:outline-offset-2';
-
-const iconBtnClass ='flex items-center justify-center size-9 border-none rounded-full bg-(--icon-btn-bg) text-inherit cursor-pointer no-underline transition-[background-color] duration-200 [-webkit-tap-highlight-color:transparent] hover:bg-(--icon-btn-hover) focus-visible:outline-2 focus-visible:outline-(--icon-btn-outline) focus-visible:outline-offset-2 [&_svg]:block [&_svg]:shrink-0 [&_svg]:fill-(--icon-btn-fill) [&_svg]:opacity-60 [&_svg]:transition-opacity [&_svg]:duration-200 hover:[&_svg]:opacity-100';
+const linkClass = 'inline-flex items-center justify-center gap-1.5 min-h-9 px-3 rounded-full bg-(--icon-btn-bg) no-underline text-(--icon-btn-fill) text-[13px] leading-4 transition-colors hover:bg-(--icon-btn-hover) focus-visible:outline-2 focus-visible:outline-(--icon-btn-outline) focus-visible:outline-offset-2';
 
 export function Header({
-  theme: _theme,
-  onToggleTheme: _onToggleTheme,
+  theme,
+  onToggleTheme,
   debug,
   onToggleDebug,
   bigChips,
@@ -26,73 +24,30 @@ export function Header({
   onToggleSmallAll: () => void;
 }) {
   return (
-    <header className="relative w-full h-[218px] text-center flex flex-col items-center justify-end pb-[53px] max-sm:h-auto max-sm:min-h-[180px] max-sm:pt-[60px] max-sm:pb-8">
-      <a
-        className={`${textBtnClass} absolute top-4 left-0 max-sm:top-3`}
-        href="https://www.jakubantalik.com"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span className="flex items-center gap-1.5 opacity-60 transition-opacity duration-200 group-hover:opacity-100">
-          <ChevronLeftIcon />
-          jakubantalik.com
-        </span>
+    <header className="relative w-full text-center flex flex-col items-center pt-18 pb-10 max-sm:pt-16 max-sm:pb-7">
+      <a className={`${linkClass} absolute top-4 left-0`} href="https://www.jakubantalik.com" target="_blank" rel="noopener noreferrer">
+        <ChevronLeftIcon />
+        원작자 사이트
       </a>
-      <nav className="absolute top-4 right-0 flex items-center gap-4 max-sm:top-3" aria-label="External links">
-        {/* Dev-only: hide the hero surface fill to inspect the orbs. Stripped
-            from production builds via import.meta.env.DEV. */}
-        {import.meta.env.DEV && (
-          <button
-            type="button"
-            onClick={onToggleDebug}
-            aria-pressed={debug}
-            className={`${iconBtnClass} font-[Roboto_Mono,monospace] text-[11px] ${debug ? 'bg-(--icon-btn-hover) text-(--title-color)' : 'text-(--footer-muted)'}`}
-            title="Toggle hero surface fill (dev only)"
-          >
-            BG
-          </button>
-        )}
-        {import.meta.env.DEV && (
-          <button
-            type="button"
-            onClick={onToggleBigChips}
-            aria-pressed={bigChips}
-            className={`${iconBtnClass} font-[Roboto_Mono,monospace] text-[11px] ${bigChips ? 'bg-(--icon-btn-hover) text-(--title-color)' : 'text-(--footer-muted)'}`}
-            title="Render the small chips as large pills (dev only)"
-          >
-            LG
-          </button>
-        )}
-        {import.meta.env.DEV && (
-          <button
-            type="button"
-            onClick={onToggleSmallAll}
-            aria-pressed={smallAll}
-            className={`${iconBtnClass} font-[Roboto_Mono,monospace] text-[11px] ${smallAll ? 'bg-(--icon-btn-hover) text-(--title-color)' : 'text-(--footer-muted)'}`}
-            title="Force every pill to the small chip style (dev only)"
-          >
-            SM
-          </button>
-        )}
-        <a className={iconBtnClass} href="https://github.com/Jakubantalik/thinking-orbs" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
-          <GitHubIcon />
+      <nav className="absolute top-4 right-0 flex items-center gap-2" aria-label="사이트 메뉴">
+        <a className={linkClass} href="https://github.com/Jakubantalik/thinking-orbs" target="_blank" rel="noopener noreferrer" aria-label="GitHub 원본 저장소">
+          원본 코드
         </a>
-        <a className={iconBtnClass} href="https://x.com/jakubantalik" target="_blank" rel="noopener noreferrer" aria-label="Follow on X (Twitter)">
-          <XIcon />
-        </a>
+        <button className={`${linkClass} cursor-pointer`} type="button" onClick={onToggleTheme}>
+          {theme === 'dark' ? '밝게 보기' : '어둡게 보기'}
+        </button>
       </nav>
-      <div className="relative -mt-[190px] -mb-5 cursor-pointer group" aria-hidden="true">
-        <img
-          className="block relative transition-[filter,transform] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] will-change-[filter,transform] motion-reduce:!transition-none group-hover:[filter:brightness(1.1)] group-hover:[transform:rotate(8deg)_scale(1.06)]"
-          src="/header.png"
-          alt=""
-          width="146"
-          height="117"
-          decoding="async"
-        />
-      </div>
-      <h1 className="text-[22px] font-medium leading-[30px] text-(--title-color)">Thinking orbs</h1>
-      <p className="text-sm font-normal leading-[21px] text-(--subtitle-color) opacity-50">Animated thinking orb component</p>
+      {import.meta.env.DEV && (
+        <div className="flex gap-2 mb-4 flex-wrap justify-center" role="group" aria-label="개발 환경 미리보기">
+          <button className={linkClass} type="button" onClick={onToggleDebug} aria-pressed={debug}>배경 전환</button>
+          <button className={linkClass} type="button" onClick={onToggleBigChips} aria-pressed={bigChips}>큰 표시</button>
+          <button className={linkClass} type="button" onClick={onToggleSmallAll} aria-pressed={smallAll}>작은 표시</button>
+        </div>
+      )}
+      <img className="size-20 mb-4" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="80" height="80" />
+      <h1 className="text-[26px] font-semibold leading-9 text-(--title-color)">Thinking Orbs</h1>
+      <p className="mt-1 text-sm leading-6 text-(--text-muted) break-keep">AI 상태를 보여 주는 점 애니메이션 9종</p>
+      <a className="mt-3 text-sm text-(--footer-name) underline underline-offset-4 hover:text-(--footer-name-hover)" href="#playground">애니메이션 직접 체험하기</a>
     </header>
   );
 }

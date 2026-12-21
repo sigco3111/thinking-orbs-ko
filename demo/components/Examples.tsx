@@ -1,11 +1,11 @@
 import React from 'react';
 import type { OrbState } from '../../src';
 import { ThinkingOrb } from '../../src';
+import { ORB_STATES } from '../orb-ko';
 
 const listeningPillClass =
-  'inline-flex items-center gap-3 w-[270px] h-[74px] pl-[9px] pr-8 rounded-full bg-(--pill-fill) shadow-(--pill-stroke) text-(--pill-fg) text-lg leading-6 font-inherit cursor-default';
+  'inline-flex items-center gap-3 w-full max-w-[270px] h-[74px] pl-[9px] pr-8 rounded-full bg-(--pill-fill) shadow-(--pill-stroke) text-(--pill-fg) text-lg leading-6 font-inherit cursor-default';
 
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const chipClass =
   'inline-flex items-center gap-2 h-9 pl-2 pr-3.5 rounded-full bg-(--pill-fill) shadow-(--pill-stroke) text-(--pill-fg) text-xs leading-[14px] font-inherit cursor-default';
 
@@ -26,14 +26,14 @@ const LARGE_CHIPS = new Set<OrbState>(['working', 'searching', 'connecting']);
 
 // Small-chip copy that reads better than the literal state name.
 const LABEL_OVERRIDES: Partial<Record<OrbState, string>> = {
-  weaving: 'planning',
-  breathing: 'thinking',
-  connecting: 'solving',
+  weaving: '계획 중',
+  breathing: '생각 중',
+  connecting: '해결 중',
 };
 
 const HERO_PILLS: Array<{ state: OrbState; label: string }> = [
-  { state: 'solving', label: 'Solving….' },
-  { state: 'composing', label: 'Thinking….' },
+  { state: 'solving', label: '해결 중…' },
+  { state: 'composing', label: '생각 중…' },
 ];
 
 export function Examples({
@@ -54,7 +54,7 @@ export function Examples({
 }) {
   const surface = debug ? 'bg-transparent' : 'bg-(--hero-surface)';
   return (
-    <section className="w-full flex flex-col gap-3 mb-12" aria-label="Component demonstrations">
+    <section className="w-full flex flex-col gap-3 mb-12" aria-label="애니메이션 예시">
       {/* Two hero pill mocks, side by side */}
       <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1">
         {HERO_PILLS.map(({ state, label }) => (
@@ -64,9 +64,9 @@ export function Examples({
           >
             <div className={smallAll ? chipClass : listeningPillClass}>
               {smallAll ? (
-                <ThinkingOrb state={state} size={20} speed={speed} />
+                <ThinkingOrb aria-hidden="true" state={state} size={20} speed={speed} />
               ) : (
-                <ThinkingOrb state={state} size={64} speed={speed} style={{ width: 56, height: 56 }} />
+                <ThinkingOrb aria-hidden="true" state={state} size={64} speed={speed} style={{ width: 56, height: 56 }} />
               )}
               <span className="t-shimmer" data-text={label}>{label}</span>
             </div>
@@ -81,8 +81,7 @@ export function Examples({
       <div className="grid grid-cols-2 gap-3 [grid-auto-rows:151px] max-sm:grid-cols-1 max-sm:auto-rows-auto">
         {CHIP_STATES.map((state) => {
           const large = !smallAll && (bigChips || LARGE_CHIPS.has(state));
-          const copy = LABEL_OVERRIDES[state] ?? state;
-          const label = large ? `${cap(copy)}….` : `Agent ${copy}…`;
+          const label = `${LABEL_OVERRIDES[state] ?? ORB_STATES[state].label}…`;
           return (
           <div
             key={state}
@@ -90,9 +89,9 @@ export function Examples({
           >
             <div className={large ? listeningPillClass : chipClass}>
               {large ? (
-                <ThinkingOrb state={state} size={64} speed={speed} style={{ width: 56, height: 56 }} />
+                <ThinkingOrb aria-hidden="true" state={state} size={64} speed={speed} style={{ width: 56, height: 56 }} />
               ) : (
-                <ThinkingOrb state={state} size={20} speed={speed} />
+                <ThinkingOrb aria-hidden="true" state={state} size={20} speed={speed} />
               )}
               <span className="t-shimmer" data-text={label}>{label}</span>
             </div>

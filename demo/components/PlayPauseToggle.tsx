@@ -12,7 +12,7 @@ export const PlayPauseToggle = forwardRef<HTMLButtonElement, { playing: boolean;
         data-state={state}
         onClick={onToggle}
         aria-pressed={playing}
-        aria-label={playing ? 'Pause shader animation' : 'Play shader animation'}
+        aria-label={playing ? '애니메이션 일시정지' : '애니메이션 재생'}
       >
         <span className="t-icon" data-icon="a"><PlayIcon /></span>
         <span className="t-icon" data-icon="b"><PauseIcon /></span>
